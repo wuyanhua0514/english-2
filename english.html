@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第一单元 · 英语期末复习</title>
+  <style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; color: #223a39; background: #f0f6f5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input { font: inherit; }
+    button { cursor: pointer; min-height: 50px; border: 1px solid #cbdcd7; border-radius: 14px; padding: 12px 22px; background: white; color: #284f45; font-weight: 600; }
+    button:hover { background: #eaf4ef; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #e8a62e; outline-offset: 4px; }
+    button:disabled { cursor: default; opacity: .45; }
+    [hidden] { display: none !important; }
+    .shell { max-width: 900px; margin: auto; padding: 30px 24px 50px; }
+    header { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+    .logo { background: #215c4b; color: white; border-radius: 12px; padding: 10px; font-weight: 800; }
+    .brand { font-weight: 700; }
+    .grade { margin-left: auto; color: #617873; font-size: 14px; }
+    h1 { font-size: clamp(30px, 5vw, 44px); margin: 10px 0; letter-spacing: -1px; }
+    h2 { font-size: 28px; margin: 12px 0; }
+    p { line-height: 1.7; }
+    .muted { color: #617873; }
+    .intro { margin-bottom: 28px; }
+    .unit { font-size: 16px; font-weight: 700; color: #296851; }
+    .panel { background: white; border: 1px solid #dde7e3; border-radius: 24px; padding: 30px; box-shadow: 0 10px 32px #294c3d08; }
+    fieldset { border: 0; padding: 0; margin: 0 0 26px; }
+    legend { font-weight: 700; margin-bottom: 14px; }
+    .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .directions { grid-template-columns: repeat(2, 1fr); }
+    .choice { position: relative; cursor: pointer; }
+    .choice input { position: absolute; opacity: 0; }
+    .choice span { display: block; border: 2px solid #e2eae7; border-radius: 15px; padding: 18px 14px; line-height: 1.5; }
+    .choice small { display: block; color: #617873; margin-top: 4px; font-size: 14px; font-weight: 400; }
+    .choice input:checked + span { background: #edf7f1; border-color: #35775d; color: #215c4b; font-weight: 700; }
+    .choice input:focus-visible + span { outline: 3px solid #e8a62e; outline-offset: 3px; }
+    .primary { background: #215c4b; color: white; border-color: #215c4b; }
+    .primary:hover { background: #174b3c; }
+    .start { width: 100%; }
+    .note { text-align: center; font-size: 14px; margin: 20px 0 0; color: #617873; }
+    .topline, .progress-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .topline { margin-bottom: 24px; }
+    .topline button { padding: 8px 14px; min-height: 44px; }
+    .progress-label { color: #617873; font-size: 14px; margin-bottom: 10px; }
+    progress { width: 100%; height: 8px; border: 0; border-radius: 20px; overflow: hidden; accent-color: #35775d; }
+    progress::-webkit-progress-bar { background: #e0eae5; }
+    progress::-webkit-progress-value { background: #35775d; }
+    .card { margin-top: 24px; text-align: center; min-height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .prompt { font-size: clamp(28px, 5vw, 44px); line-height: 1.45; margin: 24px 0; overflow-wrap: anywhere; font-weight: 700; }
+    .answer { font-size: clamp(22px, 4vw, 30px); line-height: 1.6; color: #28664e; border-top: 1px solid #e1ebe6; padding-top: 22px; width: 100%; margin: 0; }
+    .actions { display: flex; gap: 12px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+    .actions button { flex: 1; }
+    .again { color: #8a591a; background: #fff6e7; border-color: #eedab9; }
+    .results { text-align: center; }
+    .scores { display: flex; justify-content: center; gap: 70px; margin: 32px 0; }
+    .scores strong { display: block; font-size: 44px; margin-bottom: 8px; }
+    .review-list { text-align: left; padding: 0; list-style: none; }
+    .review-list li { padding: 14px 0; border-top: 1px solid #e1ebe6; line-height: 1.6; }
+    .review-list span { display: block; color: #617873; }
+    @media (max-width: 560px) { .shell { padding: 22px 16px; } header { margin-bottom: 28px; } .panel { padding: 22px 18px; } .choices { grid-template-columns: 1fr; } .choice span { padding: 12px 16px; } .choice small { display: inline; margin-left: 10px; } .directions { grid-template-columns: 1fr; } .card { min-height: 330px; } .grade { font-size: 12px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header><span class="logo" aria-hidden="true">Aa</span><span class="brand">英语期末复习</span><span class="grade">二年级 · 上手练一练</span></header>
+    <section id="home">
+      <div class="intro"><div class="unit">第一单元 · Unit 1</div><h1 lang="en">My morning</h1><p class="muted">从早晨开始，把学过的英语再练一遍。</p></div>
+      <form id="settings" class="panel">
+        <fieldset><legend>今天练什么？</legend><div class="choices">
+          <label class="choice"><input type="radio" name="scope" value="all" checked><span>整个单元<small>全部 17 题</small></span></label>
+          <label class="choice"><input type="radio" name="scope" value="word"><span>单词与短语<small>共 12 题</small></span></label>
+          <label class="choice"><input type="radio" name="scope" value="sentence"><span>句子<small>共 5 题</small></span></label>
+        </div></fieldset>
+        <fieldset><legend>从哪一面开始？</legend><div class="choices directions">
+          <label class="choice"><input type="radio" name="direction" value="en" checked><span>看英文，想中文</span></label>
+          <label class="choice"><input type="radio" name="direction" value="zh"><span>看中文，说英文</span></label>
+        </div></fieldset>
+        <button class="primary start" type="submit">开始复习</button>
+        <p class="note">题目随机排序，每轮不重复。刷新页面会清空本次记录。</p>
+      </form>
+    </section>
+    <section id="practice" hidden>
+      <div class="topline"><span class="unit">Unit 1 · My morning</span><button type="button" id="back">结束本轮</button></div>
+      <div class="progress-label"><span id="position"></span><span id="tally"></span></div>
+      <progress id="progress" value="0" max="17" aria-label="本轮已完成题目"></progress>
+      <div class="panel card" aria-live="polite">
+        <span id="kind" class="muted"></span><div id="prompt" class="prompt"></div>
+        <button type="button" id="reveal" class="primary">显示中文</button>
+        <p id="answer" class="answer" hidden></p>
+      </div>
+      <div id="grading" class="actions" hidden><button type="button" id="incorrect" class="again">还不会</button><button type="button" id="correct" class="primary">答对了</button></div>
+      <p class="note" id="hint">先自己想一想，再点击查看答案。</p>
+    </section>
+    <section id="results" class="panel results" hidden>
+      <div class="unit">本轮复习结束</div><h2 id="result-title" tabindex="-1">练习完成！</h2><p id="result-description" class="muted"></p>
+      <div class="scores"><div><strong id="correct-count"></strong>答对了</div><div><strong id="incorrect-count"></strong>还不会</div></div>
+      <ul id="review-list" class="review-list"></ul>
+      <div class="actions"><button type="button" id="retry" class="primary">再练不会的</button><button type="button" id="restart">重新练一轮</button><button type="button" id="home-button">返回首页</button></div>
+    </section>
+  </main>
+  <script>
+    const vocabulary = [
+      ['get up', '起床'], ['brush', '刷'], ['teeth', '牙齿（复数）'],
+      ['wash', '洗'], ['dressed', '穿好衣服的'], ['breakfast', '早餐'],
+      ['brush my teeth', '刷我的牙齿'], ['wash my face', '洗我的脸'],
+      ['get dressed', '穿上衣服'], ['have breakfast', '吃早餐'],
+      ['then', '然后'], ['ready', '准备好的']
+    ];
+    const sentences = [
+      ['Morning, morning, Good morning.', '早晨，早晨，早上好。'],
+      ['Up, up, get up.', '起来，起来，起床。'],
+      ['I brush my teeth and then I wash my face.', '我刷牙，然后洗脸。'],
+      ["I'm ready for school.", '我准备好去上学了。'],
+      ['Have breakfast, Shenshen.', '吃早餐，申申。']
+    ];
+    const items = [
+      ...vocabulary.map(([en, zh], index) => ({ id: `word-${index}`, type: 'word', en, zh })),
+      ...sentences.map(([en, zh], index) => ({ id: `sentence-${index}`, type: 'sentence', en, zh }))
+    ];
+    const element = id => document.getElementById(id);
+    let selectedItems = [];
+    let queue = [];
+    let answers = [];
+    let direction = 'en';
+    let revealed = false;
+
+    function showScreen(name) {
+      for (const screen of ['home', 'practice', 'results']) element(screen).hidden = screen !== name;
+    }
+
+    function startRound(source) {
+      queue = [...source];
+      for (let index = queue.length - 1; index > 0; index--) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+        [queue[index], queue[randomIndex]] = [queue[randomIndex], queue[index]];
+      }
+      answers = [];
+      showScreen('practice');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = queue[answers.length];
+      revealed = false;
+      element('position').textContent = `第 ${answers.length + 1} 题 / 共 ${queue.length} 题`;
+      element('tally').textContent = `已答对 ${answers.filter(answer => answer.correct).length} 题`;
+      element('progress').max = queue.length;
+      element('progress').value = answers.length;
+      element('kind').textContent = item.type === 'word' ? '单词与短语' : '句子';
+      element('prompt').textContent = item[direction];
+      element('prompt').lang = direction === 'en' ? 'en' : 'zh-CN';
+      element('answer').textContent = '';
+      element('answer').hidden = true;
+      element('grading').hidden = true;
+      element('reveal').hidden = false;
+      element('reveal').textContent = direction === 'en' ? '显示中文' : '显示英文';
+      element('hint').textContent = '先自己想一想，再点击查看答案。';
+      element('reveal').focus();
+    }
+
+    function finishRound() {
+      revealed = false;
+      const incorrect = answers.filter(answer => !answer.correct);
+      element('result-title').textContent = answers.length === queue.length ? '练习完成！' : '先休息一下吧';
+      element('result-description').textContent = `本轮共 ${queue.length} 题，已完成 ${answers.length} 题。`;
+      element('correct-count').textContent = answers.length - incorrect.length;
+      element('incorrect-count').textContent = incorrect.length;
+      element('retry').hidden = incorrect.length === 0;
+      element('review-list').replaceChildren();
+      for (const answer of incorrect) {
+        const row = document.createElement('li');
+        const english = document.createElement('strong');
+        english.lang = 'en';
+        english.textContent = answer.item.en;
+        const chinese = document.createElement('span');
+        chinese.textContent = answer.item.zh;
+        row.append(english, chinese);
+        element('review-list').append(row);
+      }
+      showScreen('results');
+      element('result-title').focus();
+    }
+
+    function grade(correct) {
+      if (!revealed || answers.length >= queue.length) return;
+      answers.push({ item: queue[answers.length], correct });
+      if (answers.length === queue.length) finishRound();
+      else renderQuestion();
+    }
+
+    element('settings').addEventListener('submit', event => {
+      event.preventDefault();
+      const settings = new FormData(event.currentTarget);
+      direction = settings.get('direction');
+      selectedItems = items.filter(item => settings.get('scope') === 'all' || item.type === settings.get('scope'));
+      startRound(selectedItems);
+    });
+    element('reveal').addEventListener('click', () => {
+      const answerLanguage = direction === 'en' ? 'zh' : 'en';
+      element('answer').textContent = queue[answers.length][answerLanguage];
+      element('answer').lang = answerLanguage === 'en' ? 'en' : 'zh-CN';
+      element('answer').hidden = false;
+      element('reveal').hidden = true;
+      element('grading').hidden = false;
+      element('hint').textContent = '对照答案，标记这道题掌握得怎么样。';
+      revealed = true;
+      element('incorrect').focus();
+    });
+    element('correct').addEventListener('click', () => grade(true));
+    element('incorrect').addEventListener('click', () => grade(false));
+    element('back').addEventListener('click', finishRound);
+    element('retry').addEventListener('click', () => {
+      const missed = answers.filter(answer => !answer.correct).map(answer => answer.item);
+      if (missed.length) startRound(missed);
+    });
+    element('restart').addEventListener('click', () => startRound(selectedItems));
+    element('home-button').addEventListener('click', () => {
+      queue = [];
+      answers = [];
+      showScreen('home');
+      document.querySelector('input[name="scope"]:checked').focus();
+    });
+  </script>
+</body>
+</html>
