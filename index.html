@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>第一单元 · 英语期末复习</title>
+  <title>英语期末复习</title>
   <style>
     :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; color: #223a39; background: #f0f6f5; }
     * { box-sizing: border-box; }
     body { margin: 0; }
-    button, input { font: inherit; }
+    button, input, select { font: inherit; }
     button { cursor: pointer; min-height: 50px; border: 1px solid #cbdcd7; border-radius: 14px; padding: 12px 22px; background: white; color: #284f45; font-weight: 600; }
     button:hover { background: #eaf4ef; }
     button:focus-visible, input:focus-visible { outline: 3px solid #e8a62e; outline-offset: 4px; }
@@ -38,7 +38,7 @@
     .choice input:focus-visible + span { outline: 3px solid #e8a62e; outline-offset: 3px; }
     .primary { background: #215c4b; color: white; border-color: #215c4b; }
     .primary:hover { background: #174b3c; }
-    .start { width: 100%; }
+    select { width: 100%; padding: 12px; border: 1px solid #cbdcd7; border-radius: 12px; background: white; color: inherit; }
     .note { text-align: center; font-size: 14px; margin: 20px 0 0; color: #617873; }
     .topline, .progress-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .topline { margin-bottom: 24px; }
@@ -54,8 +54,15 @@
     .actions button { flex: 1; }
     .again { color: #8a591a; background: #fff6e7; border-color: #eedab9; }
     .results { text-align: center; }
+    .encouragement { color: #215c4b; font-size: 18px; font-weight: 600; }
     .scores { display: flex; justify-content: center; gap: 70px; margin: 32px 0; }
     .scores strong { display: block; font-size: 44px; margin-bottom: 8px; }
+    .overview-table { width: 100%; table-layout: fixed; border-collapse: collapse; line-height: 1.6; text-align: left; }
+    .overview-table + .overview-table { margin-top: 28px; }
+    .overview-table caption { text-align: left; font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+    .overview-table th, .overview-table td { padding: 10px clamp(8px, 2vw, 16px); border: 1px solid #dce7e2; vertical-align: top; overflow-wrap: anywhere; }
+    .overview-table th { background: #edf7f1; color: #215c4b; }
+    .overview-table th:first-child { width: 55%; }
     .review-list { text-align: left; padding: 0; list-style: none; }
     .review-list li { padding: 14px 0; border-top: 1px solid #e1ebe6; line-height: 1.6; }
     .review-list span { display: block; color: #617873; }
@@ -66,25 +73,44 @@
   <main class="shell">
     <header><span class="logo" aria-hidden="true">Aa</span><span class="brand">英语期末复习</span><span class="grade">二年级 · 上手练一练</span></header>
     <section id="home">
-      <div class="intro"><div class="unit">第一单元 · Unit 1</div><h1 lang="en">My morning</h1><p class="muted">从早晨开始，把学过的英语再练一遍。</p></div>
+      <div class="intro"><h1>单元复习</h1></div>
       <form id="settings" class="panel">
+        <fieldset><legend><label for="unit-select">选择单元</label></legend><select id="unit-select"></select></fieldset>
         <fieldset><legend>今天练什么？</legend><div class="choices">
-          <label class="choice"><input type="radio" name="scope" value="all" checked><span>整个单元<small>全部 17 题</small></span></label>
-          <label class="choice"><input type="radio" name="scope" value="word"><span>单词与短语<small>共 12 题</small></span></label>
-          <label class="choice"><input type="radio" name="scope" value="sentence"><span>句子<small>共 5 题</small></span></label>
+          <label class="choice"><input type="radio" name="scope" value="all" checked><span>整个单元<small id="all-total"></small></span></label>
+          <label class="choice"><input type="radio" name="scope" value="word"><span>单词与短语<small id="word-total"></small></span></label>
+          <label class="choice"><input type="radio" name="scope" value="sentence"><span>句子<small id="sentence-total"></small></span></label>
         </div></fieldset>
         <fieldset><legend>从哪一面开始？</legend><div class="choices directions">
           <label class="choice"><input type="radio" name="direction" value="en" checked><span>看英文，想中文</span></label>
           <label class="choice"><input type="radio" name="direction" value="zh"><span>看中文，说英文</span></label>
         </div></fieldset>
-        <button class="primary start" type="submit">开始复习</button>
+        <div class="actions">
+          <button class="primary" type="submit">开始复习</button>
+          <button type="button" id="open-overview">看整体</button>
+        </div>
         <p class="note">题目随机排序，每轮不重复。刷新页面会清空本次记录。</p>
       </form>
     </section>
+    <section id="overview" hidden>
+      <div class="topline"><h1 id="overview-title" tabindex="-1"></h1><button type="button" id="close-overview">返回首页</button></div>
+      <div class="panel">
+        <table class="overview-table">
+          <caption>单词与短语</caption>
+          <thead><tr><th scope="col">英文</th><th scope="col">中文</th></tr></thead>
+          <tbody id="overview-word"></tbody>
+        </table>
+        <table class="overview-table">
+          <caption>句子</caption>
+          <thead><tr><th scope="col">英文</th><th scope="col">中文</th></tr></thead>
+          <tbody id="overview-sentence"></tbody>
+        </table>
+      </div>
+    </section>
     <section id="practice" hidden>
-      <div class="topline"><span class="unit">Unit 1 · My morning</span><button type="button" id="back">结束本轮</button></div>
+      <div class="topline"><span class="unit" id="practice-unit"></span><button type="button" id="back">结束本轮</button></div>
       <div class="progress-label"><span id="position"></span><span id="tally"></span></div>
-      <progress id="progress" value="0" max="17" aria-label="本轮已完成题目"></progress>
+      <progress id="progress" value="0" max="1" aria-label="本轮已完成题目"></progress>
       <div class="panel card" aria-live="polite">
         <span id="kind" class="muted"></span><div id="prompt" class="prompt"></div>
         <button type="button" id="reveal" class="primary">显示中文</button>
@@ -94,30 +120,261 @@
       <p class="note" id="hint">先自己想一想，再点击查看答案。</p>
     </section>
     <section id="results" class="panel results" hidden>
-      <div class="unit">本轮复习结束</div><h2 id="result-title" tabindex="-1">练习完成！</h2><p id="result-description" class="muted"></p>
+      <div class="unit">本轮复习结束</div><h2 id="result-title" tabindex="-1">练习完成！</h2>
+      <p id="encouragement" class="encouragement" hidden></p>
+      <p id="result-description" class="muted"></p>
       <div class="scores"><div><strong id="correct-count"></strong>答对了</div><div><strong id="incorrect-count"></strong>还不会</div></div>
       <ul id="review-list" class="review-list"></ul>
       <div class="actions"><button type="button" id="retry" class="primary">再练不会的</button><button type="button" id="restart">重新练一轮</button><button type="button" id="home-button">返回首页</button></div>
     </section>
   </main>
   <script>
-    const vocabulary = [
-      ['get up', '起床'], ['brush', '刷'], ['teeth', '牙齿（复数）'],
-      ['wash', '洗'], ['dressed', '穿好衣服的'], ['breakfast', '早餐'],
-      ['brush my teeth', '刷我的牙齿'], ['wash my face', '洗我的脸'],
-      ['get dressed', '穿上衣服'], ['have breakfast', '吃早餐'],
-      ['then', '然后'], ['ready', '准备好的']
-    ];
-    const sentences = [
-      ['Morning, morning, Good morning.', '早晨，早晨，早上好。'],
-      ['Up, up, get up.', '起来，起来，起床。'],
-      ['I brush my teeth and then I wash my face.', '我刷牙，然后洗脸。'],
-      ["I'm ready for school.", '我准备好去上学了。'],
-      ['Have breakfast, Shenshen.', '吃早餐，申申。']
-    ];
-    const items = [
-      ...vocabulary.map(([en, zh], index) => ({ id: `word-${index}`, type: 'word', en, zh })),
-      ...sentences.map(([en, zh], index) => ({ id: `sentence-${index}`, type: 'sentence', en, zh }))
+    const units = [
+      {
+        label: "Unit 1 · My morning",
+        word: [
+          ["get up", "起床"],
+          ["brush", "刷"],
+          ["teeth", "牙齿（复数）"],
+          ["wash", "洗"],
+          ["dressed", "穿好衣服的"],
+          ["breakfast", "早餐"],
+          ["brush my teeth", "刷我的牙齿"],
+          ["wash my face", "洗我的脸"],
+          ["get dressed", "穿上衣服"],
+          ["have breakfast", "吃早餐"],
+          ["then", "然后"],
+          ["ready", "准备好的"]
+        ],
+        sentence: [
+          ["Morning, morning, Good morning.", "早晨，早晨，早上好。"],
+          ["Up, up, get up.", "起来，起来，起床。"],
+          ["I brush my teeth and then I wash my face.", "我刷牙，然后洗脸。"],
+          ["I'm ready for school.", "我准备好去上学了。"],
+          ["Have breakfast, Shenshen.", "吃早餐，申申。"]
+        ],
+      },
+      {
+        label: "Unit 2 · My room",
+        word: [
+          ["room", "房间"],
+          ["tidy", "整理"],
+          ["in", "在……里面"],
+          ["on", "在……上面"],
+          ["under", "在……下面"],
+          ["mess", "混乱"],
+          ["together", "一起"],
+          ["shelf", "架子"],
+          ["right", "正确的"],
+          ["in the box", "在盒子里"],
+          ["under the bed", "在床下"],
+          ["on the desk", "在桌子上"],
+          ["tidy the room", "整理房间"],
+          ["on the shelf", "在架子上"]
+        ],
+        sentence: [
+          ["What a mess!", "真是一团糟！"],
+          ["I put my books on the desk.", "我把书放在桌子上。"],
+          ["Let's tidy the room together.", "让我们一起整理房间吧。"],
+          ["Put the books on the shelf.", "把书放在架子上。"],
+          ["Please put it under the bed.", "请把它放在床下面。"],
+          ["All right.", "好的。"]
+        ],
+      },
+      {
+        label: "Unit 3 · On the way",
+        word: [
+          ["by car", "坐小汽车"],
+          ["by bus", "坐公交车"],
+          ["by underground", "坐地铁"],
+          ["by bike", "骑自行车"],
+          ["on foot", "步行"],
+          ["bicycle", "自行车"],
+          ["metro", "地铁"],
+          ["postcard", "明信片"],
+          ["London", "伦敦"],
+          ["Shanghai", "上海"],
+          ["use", "使用"],
+          ["see", "看见；弄清"],
+          ["bookmark", "书签"],
+          ["go to school", "上学"]
+        ],
+        sentence: [
+          ["We go to school.", "我们去上学。"],
+          ["How do you go?", "你怎么去（那里）？"],
+          ["A postcard from London.", "一张来自伦敦的明信片。"],
+          ["I love this red bus.", "我喜欢这辆红色的公交车。"],
+          ["Oh, it's the London Underground.", "哦，这是伦敦地铁。"],
+          ["Yes, you use \"metro\" in Shanghai.", "是的，在上海你们用“metro（地铁）”这个说法。"]
+        ],
+      },
+      {
+        label: "Unit 4 · Playing sports",
+        word: [
+          ["play", "玩"],
+          ["sports", "运动"],
+          ["run", "跑"],
+          ["football", "足球"],
+          ["basketball", "篮球"],
+          ["ping-pong", "乒乓球"],
+          ["let's", "让我们"],
+          ["our", "我们的"],
+          ["best", "最好"],
+          ["well", "好"],
+          ["of course", "当然"],
+          ["should", "应该"],
+          ["warm-up", "热身"],
+          ["out", "出界"],
+          ["try again", "再试一次"]
+        ],
+        sentence: [
+          ["Let's play sports.", "让我们来做运动吧。"],
+          ["Here we go. Do our best.", "开始啦。尽我们最大努力。"],
+          ["You can play ping-pong very well.", "你乒乓球打得很好。"],
+          ["But you should do a warm-up.", "但是你要先热身。"],
+          ["Oh, no! The ball's out.", "哦，不好！球出界了。"],
+          ["Try again.", "再试一次。"]
+        ],
+      },
+      {
+        label: "Unit 5 · In the sky",
+        word: [
+          ["sky", "天空"],
+          ["star", "星星"],
+          ["cloud", "云"],
+          ["sun", "太阳"],
+          ["moon", "月亮"],
+          ["wonder", "想知道"],
+          ["world", "世界"],
+          ["diamond", "钻石"],
+          ["friend", "朋友"],
+          ["behind", "在……后面"],
+          ["high", "高的"],
+          ["in the sky", "在天空中"],
+          ["come out", "出来"],
+          ["go down", "落下"],
+          ["at night", "在晚上"]
+        ],
+        sentence: [
+          ["The sun is high in the sky.", "太阳高高挂在天上。"],
+          ["The sun is behind the cloud.", "太阳躲在云朵后面。"],
+          ["Where's Mr Sun?", "太阳先生在哪里？"],
+          ["He's behind me.", "他在我的身后。"],
+          ["The moon comes out.", "月亮出来了。"],
+          ["He goes down at night.", "夜晚他就落下去了。"]
+        ],
+      },
+      {
+        label: "Unit 6 · In the sea",
+        word: [
+          ["sea", "海洋"],
+          ["dolphin", "海豚"],
+          ["clownfish", "小丑鱼"],
+          ["seahorse", "海马"],
+          ["in the sea", "在海里"],
+          ["swim", "游泳"],
+          ["animal", "动物"],
+          ["little", "小的"],
+          ["place", "地方"],
+          ["baby", "宝宝"],
+          ["babies", "宝宝（复数）"],
+          ["lay eggs", "产蛋"],
+          ["far away", "遥远"],
+          ["moving", "移动"],
+          ["dear", "亲爱的"]
+        ],
+        sentence: [
+          ["Swim in the sea.", "在海里游泳。"],
+          ["What do you see in the blue sea?", "在蓝色的大海里你看见了什么？"],
+          ["I see a seahorse.", "我看见了一只海马。"],
+          ["What a nice place!", "多美的地方啊！"],
+          ["Let me lay my eggs.", "让我在这里产卵吧。"],
+          ["I like moving up and down.", "我喜欢上下游动。"]
+        ],
+      },
+      {
+        label: "Unit 7 · Seasons",
+        word: [
+          ["seasons", "季节"],
+          ["spring", "春天"],
+          ["summer", "夏天"],
+          ["autumn", "秋天"],
+          ["winter", "冬天"],
+          ["pretty", "漂亮的"],
+          ["flowers", "花"],
+          ["rest", "休息"],
+          ["yummy", "美味的"],
+          ["fruit", "水果"],
+          ["snow", "雪"],
+          ["smell", "闻起来"],
+          ["leaves", "叶子（复数）"],
+          ["cool", "凉爽的"],
+          ["cold", "冷的"]
+        ],
+        sentence: [
+          ["I love to see pretty flowers in spring.", "我喜欢在春天看漂亮的花儿。"],
+          ["It's spring. It's warm.", "春天到了，天气暖暖的。"],
+          ["Summer is coming. It's hot.", "夏天来了，天气热热的。"],
+          ["Here comes autumn. It's cool.", "秋天来了，天气凉凉的。"],
+          ["It's winter now. It's cold.", "现在是冬天，天气冷冷的。"],
+          ["Let me have a rest.", "让我休息一下。"],
+          ["Keep warm.", "注意保暖。"]
+        ],
+      },
+      {
+        label: "Unit 8 · Yummy fruit",
+        word: [
+          ["yummy", "美味的"],
+          ["fruit", "水果"],
+          ["banana（bananas）", "香蕉"],
+          ["apple（apples）", "苹果"],
+          ["pear（pears）", "梨"],
+          ["orange（oranges）", "橘子"],
+          ["grape（grapes）", "葡萄"],
+          ["sweet", "甜的"],
+          ["sour", "酸的"],
+          ["fresh", "新鲜的"],
+          ["need", "需要"],
+          ["kiwi（kiwis）", "猕猴桃"],
+          ["else", "别的"],
+          ["fruit plate", "果盘"],
+          ["nice", "好的"]
+        ],
+        sentence: [
+          ["—What fruit do you like? —I like apples.", "—你喜欢什么水果？—我喜欢苹果。"],
+          ["I love apples. They're red and sweet.", "我喜欢苹果，它们又红又甜。"],
+          ["—What do you need? —I need a banana.", "—你需要什么？—我需要一根香蕉。"],
+          ["Two grapes, please.", "请给我两颗葡萄。"],
+          ["—Here you are. —Thank you.", "—给你。—谢谢。"]
+        ],
+      },
+      {
+        label: "Unit 9 · The five senses",
+        word: [
+          ["sense", "感觉"],
+          ["hear", "听到"],
+          ["see", "看见"],
+          ["smell", "闻"],
+          ["taste", "尝"],
+          ["touch", "摸"],
+          ["breeze", "微风"],
+          ["grass", "草"],
+          ["soft", "软的"],
+          ["lake", "湖"],
+          ["birds", "小鸟"],
+          ["around", "周围"],
+          ["wonderful", "精彩的"],
+          ["raindrops", "雨滴"],
+          ["fun", "乐趣"]
+        ],
+        sentence: [
+          ["I smell the flowers.", "我闻到花香。"],
+          ["I taste the sweet fruit.", "我尝到甜甜的水果。"],
+          ["I touch the soft grass.", "我摸到柔软的青草。"],
+          ["I hear the birds.", "我听见小鸟鸣叫。"],
+          ["—What do you hear? —I hear raindrops.", "—你听到了什么？—我听到了雨滴声。"]
+        ],
+      },
     ];
     const element = id => document.getElementById(id);
     let selectedItems = [];
@@ -126,9 +383,56 @@
     let direction = 'en';
     let revealed = false;
 
-    function showScreen(name) {
-      for (const screen of ['home', 'practice', 'results']) element(screen).hidden = screen !== name;
+    const unitSelect = element('unit-select');
+    for (const unit of units) unitSelect.add(new Option(unit.label));
+
+    function updateUnit() {
+      const unit = units[unitSelect.selectedIndex];
+      element('all-total').textContent = `全部 ${unit.word.length + unit.sentence.length} 题`;
+      for (const type of ['word', 'sentence']) {
+        element(type + '-total').textContent = `共 ${unit[type].length} 题`;
+      }
     }
+    unitSelect.addEventListener('change', updateUnit);
+    updateUnit();
+
+    function showScreen(name) {
+      for (const screen of ['home', 'overview', 'practice', 'results']) element(screen).hidden = screen !== name;
+    }
+
+    function bilingualRow(en, zh) {
+      const row = document.createElement('li');
+      const english = document.createElement('strong');
+      english.lang = 'en';
+      english.textContent = en;
+      const chinese = document.createElement('span');
+      chinese.textContent = zh;
+      row.append(english, chinese);
+      return row;
+    }
+
+    element('open-overview').addEventListener('click', () => {
+      const unit = units[unitSelect.selectedIndex];
+      element('overview-title').textContent = unit.label;
+      for (const type of ['word', 'sentence']) {
+        const rows = unit[type].map(([en, zh]) => {
+          const row = document.createElement('tr');
+          const english = row.insertCell();
+          english.lang = 'en';
+          english.textContent = en;
+          row.insertCell().textContent = zh;
+          return row;
+        });
+        element('overview-' + type).replaceChildren(...rows);
+      }
+      showScreen('overview');
+      element('overview-title').focus();
+    });
+
+    element('close-overview').addEventListener('click', () => {
+      showScreen('home');
+      element('open-overview').focus();
+    });
 
     function startRound(source) {
       queue = [...source];
@@ -163,21 +467,23 @@
     function finishRound() {
       revealed = false;
       const incorrect = answers.filter(answer => !answer.correct);
-      element('result-title').textContent = answers.length === queue.length ? '练习完成！' : '先休息一下吧';
+      const completed = answers.length === queue.length;
+      const encouragement = element('encouragement');
+      encouragement.hidden = !completed;
+      if (completed) {
+        let message = '你坚持练到了最后！挑一道还想练的题，再试一次吧。';
+        if (incorrect.length === 0) message = '这一轮全答对啦！给自己拍拍手吧！';
+        else if (incorrect.length < answers.length) message = '你已经记住了一些，还找出了下次要练的题。做得好！';
+        encouragement.textContent = '黄沐欣，' + message;
+      }
+      element('result-title').textContent = completed ? '练习完成！' : '先休息一下吧';
       element('result-description').textContent = `本轮共 ${queue.length} 题，已完成 ${answers.length} 题。`;
       element('correct-count').textContent = answers.length - incorrect.length;
       element('incorrect-count').textContent = incorrect.length;
       element('retry').hidden = incorrect.length === 0;
       element('review-list').replaceChildren();
       for (const answer of incorrect) {
-        const row = document.createElement('li');
-        const english = document.createElement('strong');
-        english.lang = 'en';
-        english.textContent = answer.item.en;
-        const chinese = document.createElement('span');
-        chinese.textContent = answer.item.zh;
-        row.append(english, chinese);
-        element('review-list').append(row);
+        element('review-list').append(bilingualRow(answer.item.en, answer.item.zh));
       }
       showScreen('results');
       element('result-title').focus();
@@ -194,7 +500,11 @@
       event.preventDefault();
       const settings = new FormData(event.currentTarget);
       direction = settings.get('direction');
-      selectedItems = items.filter(item => settings.get('scope') === 'all' || item.type === settings.get('scope'));
+      const unit = units[unitSelect.selectedIndex];
+      const scope = settings.get('scope');
+      const types = scope === 'all' ? ['word', 'sentence'] : [scope];
+      selectedItems = types.flatMap(type => unit[type].map(([en, zh]) => ({ type, en, zh })));
+      element('practice-unit').textContent = unit.label;
       startRound(selectedItems);
     });
     element('reveal').addEventListener('click', () => {
@@ -220,7 +530,7 @@
       queue = [];
       answers = [];
       showScreen('home');
-      document.querySelector('input[name="scope"]:checked').focus();
+      unitSelect.focus();
     });
   </script>
 </body>
